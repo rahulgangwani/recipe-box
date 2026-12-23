@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Box</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>Recipe Box</h1>
+      <p id="api-status" role="status">Connecting…</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-ingredients" aria-controls="ingredients" aria-selected="true">Ingredients</button>
+      <button role="tab" id="tab-upload" aria-controls="upload" aria-selected="false" tabindex="-1">Recipe Upload</button>
+      <button role="tab" id="tab-recipes" aria-controls="recipes" aria-selected="false" tabindex="-1">Recipe List</button>
+      <button role="tab" id="tab-discover" aria-controls="discover" aria-selected="false" tabindex="-1">Find New Recipes</button>
+    </div>
+  </header>
+
+  <main>
+    <section role="tabpanel" id="ingredients" aria-labelledby="tab-ingredients" tabindex="0">
+      <h2>Ingredients</h2>
+      <p class="empty">This tab hasn't been built yet.</p>
+    </section>
+    <section role="tabpanel" id="upload" aria-labelledby="tab-upload" tabindex="0" hidden>
+      <h2>Recipe Upload</h2>
+      <p class="empty">This tab hasn't been built yet.</p>
+    </section>
+    <section role="tabpanel" id="recipes" aria-labelledby="tab-recipes" tabindex="0" hidden>
+      <h2>Recipe List</h2>
+      <p class="empty">This tab hasn't been built yet.</p>
+    </section>
+    <section role="tabpanel" id="discover" aria-labelledby="tab-discover" tabindex="0" hidden>
+      <h2>Find New Recipes</h2>
+      <p class="empty">This tab hasn't been built yet.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

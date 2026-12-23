@@ -1,0 +1,76 @@
+:root {
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --text: #20291f;
+  --muted: #5b6659;
+  --line: #d9ded5;
+  --accent: #2f6b3c;
+  --error: #a63226;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, "Segoe UI", sans-serif;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar, .tabs, main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 1rem .5rem;
+}
+
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+
+#api-status { margin: 0; font-size: .875rem; color: var(--muted); }
+#api-status[data-state="error"] { color: var(--error); }
+
+.tabs { display: flex; overflow-x: auto; }
+
+.tabs button {
+  flex: none;
+  padding: .75rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabs button:hover { color: var(--text); }
+
+.tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+main { padding-block: 2rem; }
+
+.empty { margin: 0; color: var(--muted); }
+
+/* On phones, show the tabs as a 2×2 grid so none is hidden off-screen. */
+@media (max-width: 30rem) {
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+}

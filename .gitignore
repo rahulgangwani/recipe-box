@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+
+# Personal and third-party recipes (not ours to redistribute)
+*.pdf
+Recipes/*
+!Recipes/Recipes Uploaded Stored Here.txt
+
+# Local editor / agent configuration
+.claude/
+.vscode/
+.idea/
+
+# OS and logs
+.DS_Store
+Thumbs.db
+*.log
