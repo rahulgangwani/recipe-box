@@ -1,0 +1,17 @@
+The goal is to create a easy-to-use interface for users to upload links or recipes so they have a single resource which holds all of their recipes and ingredients.
+For each recipe, macros will be determined.
+There will be a master list which holds all recipes. Individual recipe details are exported as JSON and stored in a separate folder. THe master list will have metadata that points to the individual JSON export
+There will be 4 tabs: Ingredients, Recipe Upload, Recipe List, Find New Recipes
+
+Ingredients:
+This will be a list of all ingredients that the user currently has. Ingredients will also be mapped to an added date. 
+If an ingredient is added which already exists in the list, this could be seen as a "refresh" so added date updates.
+Based on added date and ingredient, AI agent can determine the expiration date
+Whenever the app is opened, the app should check ingredients and determine if any are expired and bring up a pop-up warning the user if they are.
+Pop-up should simply say "Warning! Expired Ingredients Found. Please check ingredients list". Ingredients tab should then highlight on top the ingredients that are expired
+
+Upload Recipe:
+This will allow users to upload recipes. See Recipes/Recipes Uploaded Stored Here.txt for detailed instructions on how recipes are uploaded.
+For testing, use Example Recipe - Chicken Jambalaya.pdf.
+For macros, we want Calories, Fat, Protein, Carbs. We should also include Fiber. Consider macros will be more useful for someone who's trying to diet or practice healthy eating habits
+

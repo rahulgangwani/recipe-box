@@ -1,12 +1,14 @@
 REcipes are uploaded through the following:
-1. PDF which has ingredients and recipe instructions. Picture can also be optionally uploaded
+1. PDF which has ingredients and recipe instructions. Picture can also be optionally uploaded if the pdf does not already contain one
 2. A URL, to which the agent will then follow the URL to determine the ingredients and recipe instructions
 3. Uploading an image of the food, to which the agent will attempt to determine ingredients and recipe instructions. The user will see the agents decisions, and correct if needed
 
 Recipes can also be optionally annotated with difficulty: Easy Medium Hard -- User annotates based on their assessment
 
+Recipes can also be optionally annotated with category. Categories include breakfast, lunch, dinner, dessert, healthy, keto, etc (AI to determine other appropriate categories)
+
 Valid recipes uploaded will also either determine the macros from the source of information, or if not provided, will use an agent to estimate macros
 
-Each recipe is exported as a JSON and saved in a Recipe Export folder
+Each recipe is exported as a JSON and saved in a Recipe Export folder (use best judgement to determine where image will be stored)
 
-When recipes are uploaded, they are appended to a CSV file, which also has metadata such as the link to the JSON export, difficulty, and macros
+When recipes are uploaded, they are stored in a db file, which also has metadata such as the link to the JSON export, difficulty, and macros

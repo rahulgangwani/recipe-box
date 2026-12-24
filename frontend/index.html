@@ -11,6 +11,16 @@
   <header>
     <div class="bar">
       <h1>Recipe Box</h1>
+      <div id="credit-meter" hidden>
+        <div class="credit-line">
+          <span id="credit-text"></span>
+          <button type="button" id="credit-edit" aria-label="Change AI credit">Change</button>
+        </div>
+        <div id="credit-bar" role="progressbar" aria-label="AI credit used" aria-valuemin="0" aria-valuemax="100">
+          <div id="credit-fill"></div>
+        </div>
+        <span id="credit-note"></span>
+      </div>
       <p id="api-status" role="status">Connecting…</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Sections">
@@ -23,12 +33,173 @@
 
   <main>
     <section role="tabpanel" id="ingredients" aria-labelledby="tab-ingredients" tabindex="0">
-      <h2>Ingredients</h2>
-      <p class="empty">This tab hasn't been built yet.</p>
+      <div class="panel-head">
+        <h2>Ingredients</h2>
+        <button type="button" class="primary" id="add-ingredient">Add ingredient</button>
+      </div>
+      <form class="filters" id="ingredient-filters" role="search" hidden>
+        <label>Search <input type="search" name="search" autocomplete="off"></label>
+        <label>Stored in <select name="location"><option value="">Anywhere</option></select></label>
+        <label>Category <select name="category"><option value="">All</option></select></label>
+      </form>
+      <div id="ingredient-message" class="empty" role="status">Loading…</div>
+      <table id="ingredient-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Ingredient</th>
+            <th scope="col">Amount</th>
+            <th scope="col">Stored in</th>
+            <th scope="col">Added</th>
+            <th scope="col">Expires</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+      </table>
     </section>
     <section role="tabpanel" id="upload" aria-labelledby="tab-upload" tabindex="0" hidden>
-      <h2>Recipe Upload</h2>
-      <p class="empty">This tab hasn't been built yet.</p>
+      <form id="upload-form" class="card" novalidate>
+        <h2>Add a recipe</h2>
+        <fieldset id="upload-fields" class="plain">
+          <fieldset class="segments">
+            <legend>Where is the recipe?</legend>
+            <label><input type="radio" name="source" value="pdf" checked><span>PDF</span></label>
+            <label><input type="radio" name="source" value="link"><span>Link</span></label>
+            <label><input type="radio" name="source" value="photo"><span>Food photo</span></label>
+            <label><input type="radio" name="source" value="text"><span>Paste text</span></label>
+          </fieldset>
+          <div class="field" data-source="pdf">
+            <label for="u-pdf">PDF file</label>
+            <input type="file" id="u-pdf" name="pdf" accept="application/pdf,.pdf" aria-describedby="eu-pdf">
+            <p class="error" id="eu-pdf"></p>
+          </div>
+          <div class="field" data-source="link" hidden>
+            <label for="u-url">Recipe link</label>
+            <input type="url" id="u-url" name="url" placeholder="https://" autocomplete="off" aria-describedby="eu-url">
+            <p class="error" id="eu-url"></p>
+          </div>
+          <div class="field" data-source="photo" hidden>
+            <label for="u-photo">Photo of the food</label>
+            <input type="file" id="u-photo" name="photo" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="h-photo eu-photo">
+            <p class="hint" id="h-photo">AI will guess the dish, ingredients and steps. You can correct them before saving.</p>
+            <p class="error" id="eu-photo"></p>
+          </div>
+          <div class="field" data-source="text" hidden>
+            <label for="u-text">Recipe text</label>
+            <textarea id="u-text" name="text" rows="10" aria-describedby="eu-text"></textarea>
+            <p class="error" id="eu-text"></p>
+          </div>
+          <p class="error" id="eu-form" role="alert"></p>
+          <button class="primary">Read recipe</button>
+        </fieldset>
+        <p id="upload-status" class="hint" role="status" hidden>Reading the recipe. This can take up to a minute.</p>
+      </form>
+
+      <form id="review-form" class="card" novalidate hidden>
+        <h2 id="review-title" tabindex="-1">Check the recipe</h2>
+        <p class="hint" id="review-hint"></p>
+
+        <fieldset id="duplicate-box" class="notice" hidden>
+          <legend>You already have this recipe</legend>
+          <div id="duplicate-choices"></div>
+          <p class="error" id="er-duplicate"></p>
+        </fieldset>
+
+        <div class="picture">
+          <img id="review-picture" alt="Recipe picture" hidden>
+          <div class="picture-buttons">
+            <input type="file" id="r-picture" class="visually-hidden" accept="image/jpeg,image/png,image/webp,image/gif">
+            <label for="r-picture" id="picture-label" class="button">Add a picture</label>
+            <button type="button" id="remove-picture" hidden>Remove picture</button>
+          </div>
+          <p class="error" id="er-image"></p>
+        </div>
+
+        <div class="field">
+          <label for="r-name">Name</label>
+          <input id="r-name" name="name" maxlength="200" autocomplete="off" aria-describedby="er-name">
+          <p class="error" id="er-name"></p>
+        </div>
+        <div class="field">
+          <label for="r-description">Description (optional)</label>
+          <textarea id="r-description" name="description" rows="2" maxlength="2000"></textarea>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="r-servings">Servings</label>
+            <input id="r-servings" name="servings" type="number" min="0" step="any" inputmode="decimal" aria-describedby="er-servings">
+            <p class="error" id="er-servings"></p>
+          </div>
+          <div class="field">
+            <label for="r-prep">Prep (min)</label>
+            <input id="r-prep" name="prep_minutes" type="number" min="0" inputmode="numeric" aria-describedby="er-prep_minutes">
+            <p class="error" id="er-prep_minutes"></p>
+          </div>
+          <div class="field">
+            <label for="r-cook">Cook (min)</label>
+            <input id="r-cook" name="cook_minutes" type="number" min="0" inputmode="numeric" aria-describedby="er-cook_minutes">
+            <p class="error" id="er-cook_minutes"></p>
+          </div>
+          <div class="field">
+            <label for="r-total">Total (min)</label>
+            <input id="r-total" name="total_minutes" type="number" min="0" inputmode="numeric" aria-describedby="er-total_minutes">
+            <p class="error" id="er-total_minutes"></p>
+          </div>
+          <div class="field">
+            <label for="r-difficulty">Difficulty</label>
+            <select id="r-difficulty" name="difficulty">
+              <option value="">Not rated</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 id="categories-title">Categories (optional)</h3>
+        <div id="category-groups" role="group" aria-labelledby="categories-title"></div>
+        <div class="add-category">
+          <label for="new-category">Add your own</label>
+          <input id="new-category" maxlength="40" autocomplete="off">
+          <button type="button" id="add-category">Add</button>
+        </div>
+        <p class="error" id="er-categories"></p>
+        <p class="hint">Suggested by AI. Keto, Low-carb, High-protein and High-fiber follow the nutrition numbers, and Quick means 30 minutes or less in total. If you have an allergy, check the ingredients yourself.</p>
+
+        <h3>Nutrition per serving</h3>
+        <div class="field-grid" id="macro-fields"></div>
+        <p id="macro-total"></p>
+        <p class="hint" id="macro-hint"></p>
+
+        <h3>Ingredients</h3>
+        <ul id="review-ingredients" class="rows"></ul>
+        <button type="button" id="add-ingredient-row">Add ingredient</button>
+        <p class="error" id="er-ingredients"></p>
+
+        <h3>Steps</h3>
+        <ol id="review-steps" class="rows"></ol>
+        <button type="button" id="add-step-row">Add step</button>
+        <p class="error" id="er-steps"></p>
+
+        <div class="field notes">
+          <label for="r-notes">Notes (optional)</label>
+          <textarea id="r-notes" name="notes" rows="4" maxlength="10000"></textarea>
+        </div>
+        <div class="field">
+          <label for="r-source_url">Original link (optional)</label>
+          <input id="r-source_url" name="source_url" type="url" maxlength="2000" autocomplete="off">
+        </div>
+        <p class="error" id="er-form" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="discard-recipe">Discard</button>
+          <button class="primary" id="save-recipe">Save recipe</button>
+        </div>
+      </form>
+
+      <div id="upload-done" class="card" hidden>
+        <h2 id="saved-name" tabindex="-1"></h2>
+        <p>Exported to <code id="saved-path"></code></p>
+        <button type="button" class="primary" id="upload-another">Add another recipe</button>
+      </div>
     </section>
     <section role="tabpanel" id="recipes" aria-labelledby="tab-recipes" tabindex="0" hidden>
       <h2>Recipe List</h2>
@@ -40,7 +211,103 @@
     </section>
   </main>
 
+  <dialog id="ingredient-dialog" aria-labelledby="ingredient-dialog-title">
+    <form id="ingredient-form" novalidate>
+      <h2 id="ingredient-dialog-title"></h2>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <div class="combobox">
+          <input id="f-name" name="name" maxlength="100" autocomplete="off" role="combobox"
+            aria-autocomplete="list" aria-expanded="false" aria-controls="name-suggestions"
+            aria-describedby="e-name h-name">
+          <ul id="name-suggestions" role="listbox" aria-label="Suggested ingredients" hidden></ul>
+        </div>
+        <p class="hint" id="h-name"></p>
+        <p class="error" id="e-name"></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-quantity">Amount (optional)</label>
+          <input id="f-quantity" name="quantity" type="number" min="0" step="any" inputmode="decimal" aria-describedby="e-quantity">
+          <p class="error" id="e-quantity"></p>
+        </div>
+        <div class="field">
+          <label for="f-unit">Unit</label>
+          <select id="f-unit" name="unit"></select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-location">Stored in</label>
+          <select id="f-location" name="location"></select>
+        </div>
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category" name="category"></select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-added_on">Added</label>
+          <input id="f-added_on" name="added_on" type="date" aria-describedby="e-added_on">
+          <p class="error" id="e-added_on"></p>
+        </div>
+        <div class="field">
+          <label for="f-expires_on">Expires</label>
+          <input id="f-expires_on" name="expires_on" type="date" aria-describedby="e-expires_on h-expires_on">
+          <p class="error" id="e-expires_on"></p>
+        </div>
+      </div>
+      <p class="hint" id="h-expires_on"></p>
+      <p class="error" id="e-form" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="ingredient-cancel">Cancel</button>
+        <button type="button" id="save-another">Save and add another</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="expired-dialog" role="alertdialog" aria-labelledby="expired-text">
+    <form method="dialog">
+      <p id="expired-text">Warning! Expired Ingredients Found. Please check ingredients list</p>
+      <div class="actions">
+        <button value="close">Close</button>
+        <button class="primary" value="view" autofocus>View ingredients</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="credit-dialog" aria-labelledby="credit-title">
+    <form id="credit-form" novalidate>
+      <h2 id="credit-title">AI credit</h2>
+      <div class="field">
+        <label for="f-credit">Credit added (US$)</label>
+        <input id="f-credit" name="credit" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="e-credit h-credit">
+        <p class="error" id="e-credit"></p>
+        <p class="hint" id="h-credit">Enter the credit you have in the Claude Console. The app can't see that balance, so the bar only counts requests made here.</p>
+      </div>
+      <label class="check"><input type="checkbox" name="restart"> Start counting from zero, for example after adding credit</label>
+      <div id="credit-history">
+        <h3>Recent requests</h3>
+        <table>
+          <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Model</th><th scope="col">Cost</th></tr></thead>
+          <tbody id="credit-recent"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" id="credit-cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden>
+    <span></span>
+    <button type="button">Undo</button>
+  </div>
+
   <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

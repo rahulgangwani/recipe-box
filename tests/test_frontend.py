@@ -66,3 +66,8 @@ def test_assets_load_and_use_relative_paths(client, page):
     for asset in page.assets:
         assert not asset.startswith(("/", "http"))
         assert client.get(f"/{asset}").status_code == 200
+
+
+@pytest.mark.parametrize("script", ["config.js", "app.js", "api.js", "autocomplete.js", "ingredients.js", "upload.js", "usage.js"])
+def test_scripts_are_served_as_javascript(client, script):
+    assert client.get(f"/{script}").mimetype == "text/javascript"

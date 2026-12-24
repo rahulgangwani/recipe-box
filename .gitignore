@@ -7,6 +7,12 @@ __pycache__/
 # Secrets
 .env
 
+# Your ingredient database
+/Ingredients/
+
+# AI usage history
+/Usage/
+
 # Personal and third-party recipes (not ours to redistribute)
 *.pdf
 Recipes/*

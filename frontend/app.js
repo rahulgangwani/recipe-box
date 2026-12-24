@@ -1,3 +1,7 @@
+import { startIngredients } from "./ingredients.js";
+import { startUpload } from "./upload.js";
+import { startUsage } from "./usage.js";
+
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 
 function showTab(id) {
@@ -55,3 +59,6 @@ async function checkApi() {
 
 showTabFromUrl();
 checkApi();
+startUpload();
+startUsage();
+startIngredients({ onViewExpired: () => openTab(tabs[0]) });
