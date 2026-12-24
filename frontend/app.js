@@ -1,4 +1,7 @@
 import { startIngredients } from "./ingredients.js";
+import { startRecipeForm } from "./recipe-form.js";
+import { startRecipes } from "./recipes.js";
+import { currentRoute, go } from "./route.js";
 import { startUpload } from "./upload.js";
 import { startUsage } from "./usage.js";
 
@@ -12,18 +15,12 @@ function showTab(id) {
     tab.tabIndex = active ? 0 : -1;
     document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
   }
-  return selected;
 }
 
-// The open tab is kept in the URL (#recipes) so it survives reloads and the back button.
-function openTab(tab) {
-  const id = tab.getAttribute("aria-controls");
-  if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
-  showTab(id);
-}
+const openTab = (tab) => go(tab.getAttribute("aria-controls"));
 
 function showTabFromUrl() {
-  showTab(location.hash.slice(1));
+  showTab(currentRoute()[0]);
 }
 
 tabs.forEach((tab, i) => {
@@ -59,6 +56,8 @@ async function checkApi() {
 
 showTabFromUrl();
 checkApi();
+startRecipeForm();
 startUpload();
+startRecipes();
 startUsage();
 startIngredients({ onViewExpired: () => openTab(tabs[0]) });

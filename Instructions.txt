@@ -15,3 +15,13 @@ This will allow users to upload recipes. See Recipes/Recipes Uploaded Stored Her
 For testing, use Example Recipe - Chicken Jambalaya.pdf.
 For macros, we want Calories, Fat, Protein, Carbs. We should also include Fiber. Consider macros will be more useful for someone who's trying to diet or practice healthy eating habits
 
+Recipe List:
+This will list all saved recipes. 
+Recipes can easily be found in filters (ex if I want breakfast I put that filter and i should only get breakfast options). Multiple filters are accepted (easy and breakfast, for example)
+Each recipe listed can be viewed to see all details, and edited so users can change it, or add fields they forgot (if they forgot difficulty for instance). Delete is also an option.
+AI Suggestion box: Users can type what they are feeling and AI can work to filter for them. Ex, user can type in box "I want a healthy breakfast option that gets me more than 30g of protein"
+AI suggestion should use Claude Sonnet
+When recipes are displayed, there should be some indication if the user does not have the necessary key ingredient for that recipe. Reason first to determine best method to highlight this to the user.
+The thing is it should list what ingredients are missing in a clean way. It's possible they list out all recipes and they are all highlighted because the ingredients list doesn't have something basic as salt
+even though that is probably something a user would have in their pantry. But we wouldn't want all recipes highlighted. This is why key ingredient is important. Like a protein source or uncommon ingredient. 
+Unclear of the best way to represent this.

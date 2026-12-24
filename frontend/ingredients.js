@@ -141,7 +141,10 @@ function showLoadError(error) {
 }
 
 // After a change has been saved, a failed reload must not look like a failed save.
-const reload = () => load().catch(showLoadError);
+async function reload() {
+  await load().catch(showLoadError);
+  document.dispatchEvent(new Event("ingredients-changed"));
+}
 
 /* ---------- Messages with Undo ---------- */
 
@@ -234,6 +237,13 @@ function openForm(item = null) {
   toast.hidden = true;
   dialog.showModal();
   field.name.focus();
+}
+
+/** Open the form for a food another tab wants to add. */
+export function addNamedIngredient(name) {
+  openForm();
+  field.name.value = name.charAt(0).toUpperCase() + name.slice(1);
+  updateEstimate();
 }
 
 async function updateEstimate() {

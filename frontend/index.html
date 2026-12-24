@@ -198,12 +198,60 @@
       <div id="upload-done" class="card" hidden>
         <h2 id="saved-name" tabindex="-1"></h2>
         <p>Exported to <code id="saved-path"></code></p>
-        <button type="button" class="primary" id="upload-another">Add another recipe</button>
+        <div class="actions start">
+          <a class="button" id="view-saved">View recipe</a>
+          <button type="button" class="primary" id="upload-another">Add another recipe</button>
+        </div>
       </div>
     </section>
     <section role="tabpanel" id="recipes" aria-labelledby="tab-recipes" tabindex="0" hidden>
-      <h2>Recipe List</h2>
-      <p class="empty">This tab hasn't been built yet.</p>
+      <div id="recipe-browse">
+        <h2>Recipe List</h2>
+        <div id="recipe-tools" hidden>
+          <form id="suggest-form" class="suggest" novalidate>
+            <label for="suggest-text">What do you feel like eating?</label>
+            <div class="suggest-row">
+              <input id="suggest-text" name="text" maxlength="500" autocomplete="off" aria-describedby="suggest-error suggest-note"
+                placeholder="A healthy breakfast with more than 30 g of protein">
+              <button class="primary" id="suggest-button">Find recipes</button>
+            </div>
+            <p class="error" id="suggest-error" role="alert"></p>
+            <p class="hint" id="suggest-note" role="status"></p>
+          </form>
+          <form id="recipe-filters" role="search">
+            <div class="filter-bar">
+              <label>Search <input type="search" name="search" placeholder="Name or ingredient" autocomplete="off"></label>
+              <label>Sort by
+                <select name="sort">
+                  <option value="newest">Newest</option>
+                  <option value="name">Name</option>
+                  <option value="quickest">Quickest</option>
+                  <option value="protein">Most protein</option>
+                  <option value="calories">Fewest calories</option>
+                  <option value="missing">Fewest missing ingredients</option>
+                </select>
+              </label>
+              <fieldset class="segments">
+                <legend>View</legend>
+                <label><input type="radio" name="view" value="cards" checked><span>Cards</span></label>
+                <label><input type="radio" name="view" value="table"><span>Table</span></label>
+              </fieldset>
+            </div>
+            <details>
+              <summary>Filters</summary>
+              <div id="filter-choices"></div>
+              <div class="field-grid" id="filter-numbers"></div>
+              <p class="hint">Macros are per serving. If you choose several meals, cuisines or difficulty levels, recipes need to match only one of them. They must match every other category you choose.</p>
+            </details>
+          </form>
+          <div id="active-filters" class="chips"></div>
+        </div>
+        <p id="recipe-count" role="status">Loading…</p>
+        <p id="pantry-hint" class="hint" hidden>Add what you have at home in <a href="#ingredients" id="pantry-link">Ingredients</a> to see what each recipe still needs.</p>
+        <div id="recipe-results"></div>
+      </div>
+      <article id="recipe-view" class="card" hidden></article>
+      <div id="recipe-edit" hidden></div>
     </section>
     <section role="tabpanel" id="discover" aria-labelledby="tab-discover" tabindex="0" hidden>
       <h2>Find New Recipes</h2>

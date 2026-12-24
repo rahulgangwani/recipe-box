@@ -22,6 +22,11 @@ CREATE TABLE IF NOT EXISTS ingredients (
     expires_on TEXT NOT NULL,
     UNIQUE (user_id, name_key, location)
 );
+CREATE TABLE IF NOT EXISTS always_have (
+    user_id INTEGER NOT NULL,
+    name    TEXT NOT NULL,
+    PRIMARY KEY (user_id, name)
+);
 """
 
 # Macros are per serving. Paths are relative to the Recipes folder.

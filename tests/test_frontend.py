@@ -1,4 +1,7 @@
+import shutil
+import subprocess
 from html.parser import HTMLParser
+from pathlib import Path
 
 import pytest
 
@@ -68,6 +71,16 @@ def test_assets_load_and_use_relative_paths(client, page):
         assert client.get(f"/{asset}").status_code == 200
 
 
-@pytest.mark.parametrize("script", ["config.js", "app.js", "api.js", "autocomplete.js", "ingredients.js", "upload.js", "usage.js"])
+@pytest.mark.parametrize("script", [
+    "config.js", "app.js", "api.js", "autocomplete.js", "ingredients.js", "upload.js", "usage.js",
+    "dom.js", "filters.js", "recipe-form.js", "recipes.js", "route.js",
+])
 def test_scripts_are_served_as_javascript(client, script):
     assert client.get(f"/{script}").mimetype == "text/javascript"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
+def test_recipe_filters():
+    script = Path(__file__).with_name("filters.test.mjs")
+    result = subprocess.run(["node", "--test", str(script)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert result.returncode == 0, result.stdout + result.stderr

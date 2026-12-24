@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const dialog = $("credit-dialog");
 const form = $("credit-form");
 
-const PURPOSES = { pdf: "PDF recipe", link: "Recipe link", photo: "Food photo", text: "Pasted recipe" };
+const PURPOSES = { pdf: "PDF recipe", link: "Recipe link", photo: "Food photo", text: "Pasted recipe", suggest: "Recipe search" };
 const MODELS = { "claude-sonnet-5-6": "Sonnet 5.6", "claude-opus-5-6": "Opus 5.6" };
 const WARN_AT = 80;
 

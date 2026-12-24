@@ -9,7 +9,7 @@ import anthropic
 import pytest
 from PIL import Image
 
-from recipe_box import recipe_reader, web_page
+from recipe_box import claude as claude_api, recipe_reader, web_page
 from recipe_box.recipes import clean_url, file_stem
 
 URL = "/api/recipes"
@@ -50,7 +50,7 @@ class FakeClaude:
 @pytest.fixture(autouse=True)
 def claude(monkeypatch):
     fake = FakeClaude()
-    monkeypatch.setattr(recipe_reader, "get_client", lambda: fake)
+    monkeypatch.setattr(claude_api, "get_client", lambda: fake)
     return fake
 
 

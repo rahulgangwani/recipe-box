@@ -6,7 +6,7 @@ A web app for keeping track of ingredients and recipes. HTML front end, Python (
 |---|---|
 | Ingredients | Working |
 | Recipe Upload | Working |
-| Recipe List | Not built yet |
+| Recipe List | Working |
 | Find New Recipes | Not built yet |
 
 ## Running it locally
@@ -27,12 +27,12 @@ There is no login yet: the app runs as a single development user.
 
 ## Setting up the AI
 
-Recipe Upload uses the Claude API to read recipes and estimate macros, billed to your own [Claude Console](https://platform.claude.com) account. Use either:
+Recipe Upload uses the Claude API to read recipes and estimate macros, and Recipe List uses it to turn a request in your own words into filters. Both are billed to your own [Claude Console](https://platform.claude.com) account. Use either:
 
 - **Browser sign-in:** `ant auth login` ([install the ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)).
 - **API key:** create one in the Console and put it in a file named `.env` in this folder, as `ANTHROPIC_API_KEY=your-key`. Git ignores that file.
 
-Restart the app afterwards. PDFs, links and pasted text use Claude Sonnet 5.6. Food photos use Claude Opus 5.6. The models are set in `recipe_box/recipe_reader.py`.
+Restart the app afterwards. PDFs, links, pasted text and Recipe List requests use Claude Sonnet 5.6. Food photos use Claude Opus 5.6. The models are set in `recipe_box/recipe_reader.py`.
 
 The bar at the top of the app compares what its AI requests have cost with the credit you've added. Select **Change** to set the amount, or to start again from zero after a top-up. It only counts requests made by this app, using the prices in `recipe_box/usage.py`; the Console has the official balance. The history is kept in `Usage/AIUsage.db`, which stays out of Git.
 
@@ -46,6 +46,10 @@ Every upload opens a form to check before anything is saved. Saved recipes are k
 
 Categories are suggested by the AI, except the ones that follow a recipe's numbers. Those, and the full list, are in `recipe_box/categories.py`.
 
+Recipe List shows, edits and deletes these. Deleting a recipe also deletes its export and picture, and can't be undone. The filter rules are in `frontend/filters.js`.
+
+Each recipe shows which key ingredients aren't on your list, or have expired. Basics such as salt, oil and dried spices don't count against a recipe. Names are matched by the rules in `recipe_box/pantry.py`, without AI, and amounts aren't compared. **I always have this** stops an ingredient being reported, and is saved with your ingredients.
+
 Set `RECIPE_BOX_RECIPES` to use a different folder.
 
 ## Expiration dates
@@ -58,7 +62,7 @@ Adding an ingredient estimates its expiration date from the food, where it's sto
 .venv\Scripts\python -m pytest
 ```
 
-Tests cover the API, the page structure and response times. They also run on GitHub for every push to `main` and every pull request.
+Tests cover the API, the page structure, the recipe filters and response times. The filter tests need [Node.js](https://nodejs.org) and are skipped without it. They also run on GitHub for every push to `main` and every pull request.
 
 ## Layout
 

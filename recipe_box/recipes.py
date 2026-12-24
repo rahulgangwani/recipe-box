@@ -306,10 +306,10 @@ def write_file(path, data):
     os.replace(temporary, path)
 
 
-def save(recipe, picture, replace_id):
+def save(recipe, picture, replace_id, added_on=None):
     """Save to the database, export the JSON and store the picture, all or nothing."""
     folder = Path(current_app.config["RECIPES_DIR"])
-    added_on = current_date().isoformat()
+    added_on = added_on or current_date().isoformat()
     db = get_recipes_db()
     old_files, new_files = set(), set()
     try:

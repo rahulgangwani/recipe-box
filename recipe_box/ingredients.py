@@ -8,6 +8,7 @@ from flask import Blueprint, abort, jsonify, request
 
 from .db import get_db
 from .errors import Invalid
+from .pantry import Pantry, food_key, same_food, short_name
 from .shelf_life import (
     CATEGORIES, FOOD_NAMES, LOCATIONS, estimate_expiry, find_food, normalize,
 )
@@ -141,6 +142,54 @@ def update_row(ingredient_id, item):
         {**item, "id": ingredient_id, "user_id": current_user_id()},
     )
 
+
+# ---------- What recipes can count on ----------
+
+def always_have():
+    rows = get_db().execute("SELECT name FROM always_have WHERE user_id = ?", (current_user_id(),))
+    return [row["name"] for row in rows]
+
+
+def load_pantry():
+    today = current_date().isoformat()
+    rows = get_db().execute(
+        "SELECT name, expires_on FROM ingredients WHERE user_id = ?", (current_user_id(),)
+    )
+    return Pantry([(row["name"], row["expires_on"] < today) for row in rows], always_have())
+
+
+def read_name():
+    body = request.get_json(silent=True)
+    name = body.get("name") if isinstance(body, dict) else None
+    name = short_name(name) if isinstance(name, str) and len(name) <= 200 else ""
+    if not food_key(name):
+        raise Invalid("name", "Enter an ingredient name.")
+    return name
+
+
+@ingredients_api.put("/always")
+def add_always_have():
+    """Stop reporting an ingredient as missing, without putting it on the list."""
+    with get_db() as db:
+        db.execute(
+            "INSERT OR IGNORE INTO always_have (user_id, name) VALUES (?, ?)",
+            (current_user_id(), read_name()),
+        )
+    return "", 204
+
+
+@ingredients_api.delete("/always")
+def remove_always_have():
+    needed = food_key(read_name())
+    with get_db() as db:
+        db.executemany(
+            "DELETE FROM always_have WHERE user_id = ? AND name = ?",
+            [(current_user_id(), name) for name in always_have() if same_food(needed, food_key(name))],
+        )
+    return "", 204
+
+
+# ---------- The list ----------
 
 @ingredients_api.get("")
 def list_ingredients():

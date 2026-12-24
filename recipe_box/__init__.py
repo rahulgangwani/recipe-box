@@ -10,6 +10,7 @@ from .api import api
 from .db import init_db
 from .errors import Invalid
 from .ingredients import ingredients_api
+from .recipe_list import recipe_list_api
 from .recipes import recipes_api
 from .usage import usage_api
 
@@ -39,6 +40,7 @@ def create_app(config=None):
     app.register_blueprint(api, url_prefix="/api")
     app.register_blueprint(ingredients_api, url_prefix="/api/ingredients")
     app.register_blueprint(recipes_api, url_prefix="/api/recipes")
+    app.register_blueprint(recipe_list_api, url_prefix="/api/recipes")
     app.register_blueprint(usage_api, url_prefix="/api/usage")
 
     @app.before_request
